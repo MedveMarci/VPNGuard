@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
+using VPNGuard.VpnApi;
 
 namespace VPNGuard;
 
@@ -8,10 +9,18 @@ public class Config
     [Description("Enable debug messages in the console.")]
     public bool Debug { get; set; } = false;
 
+    [Description("The service that checks each IP: ProxyCheck (proxycheck.io) or VpnDetection (vpndetection.io).")]
+    public VpnProvider Provider { get; set; } = VpnProvider.ProxyCheck;
+
     [Description(
         "Optional API key for proxycheck.io. Leave empty for the free keyless tier " +
         "(100/day), or get a free key at https://proxycheck.io/ for 1000/day.")]
     public string ProxyCheckApiKey { get; set; } = "";
+
+    [Description(
+        "Optional API key for vpndetection.io, only used when Provider is VpnDetection. " +
+        "A free key makes every answer include the VPN flag; without it, a check can fail for lack of one.")]
+    public string VpnDetectionApiKey { get; set; } = "";
 
     [Description(
         "Catches more VPN endpoints but can produce false positives on some mobile/business connections. " +
