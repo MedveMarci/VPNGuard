@@ -7,7 +7,7 @@ using VPNGuard.ApiFeatures;
 
 namespace VPNGuard.VpnApi;
 
-public sealed class ProxyCheckProvider(HttpClient client)
+public sealed class ProxyCheckProvider(HttpClient client) : IVpnProvider
 {
     public static string Name => "proxycheck.io";
 

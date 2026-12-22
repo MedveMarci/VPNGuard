@@ -14,20 +14,24 @@ namespace VPNGuard.VpnApi;
 public static class VpnChecker
 {
     private static readonly HttpClient Client = new() { Timeout = TimeSpan.FromSeconds(10) };
-    private static readonly ProxyCheckProvider Provider = new(Client);
+    private static readonly ProxyCheckProvider ProxyCheck = new(Client);
+    private static readonly VpnDetectionProvider VpnDetection = new(Client);
 
     public static async void Check(string ipAddress, Player player)
     {
         try
         {
+            var selected = VpnGuard.Singleton.Config.Provider;
+            IVpnProvider provider = selected == VpnProvider.VpnDetection ? VpnDetection : ProxyCheck;
+
             VpnCheckResult result;
             try
             {
-                result = await Provider.CheckAsync(ipAddress);
+                result = await provider.CheckAsync(ipAddress);
             }
             catch (Exception ex)
             {
-                LogManager.Error($"An exception occurred whilst checking {ProxyCheckProvider.Name}. Exception: {ex}.");
+                LogManager.Error($"An exception occurred whilst checking {selected}. Exception: {ex}.");
                 return;
             }
 

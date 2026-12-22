@@ -7,14 +7,17 @@ A SCP: Secret Laboratory LabApi plugin that prevent players to use VPN or Proxy.
 # Features
 
 - Blocks players using a VPN or Proxy from playing on the server.
-- Detection powered by proxycheck.io — accurate VPN/Proxy/Tor detection over HTTPS.
+- Detection powered by proxycheck.io or [vpndetection.io](https://vpndetection.io/?utm_source=github&utm_medium=referral&utm_campaign=integration-vpnguard), your choice — accurate VPN/Proxy/Tor detection over HTTPS.
 - Saves the checked and banned IPs so the plugin does not waste your daily API quota.
 - If a player is blocked, it sends a detailed message to Discord (webhook).
 
 # Configuration
 
+- `Provider` — `ProxyCheck` (default) or `VpnDetection`.
 - `ProxyCheckApiKey` — optional free key for proxycheck.io (leave empty for the keyless tier of 100/day, or get a
   free key for 1000/day).
+- `VpnDetectionApiKey` — optional key for vpndetection.io. A free key makes every answer include the VPN flag; without
+  it, a check can fail for lack of one, which is logged and kicks nobody.
 - `BlockHostingProviders` — also kick datacenter/hosting IPs (catches more VPNs, but may cause false positives).
 - `AllowedIsps` — ISP/provider name substrings that are never kicked. Pre-filled with cloud gaming services (GeForce
   NOW, Xbox Cloud Gaming, Shadow, Boosteroid) so legitimate cloud players are not blocked.
